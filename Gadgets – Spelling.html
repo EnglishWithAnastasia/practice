@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gadgets – Spelling</title>
+<style>
+:root{--bg:#0e1a33;--card:#172a4f;--line:#2c4478;--ac:#ff9f1c;--ok:#2ec27e;--bad:#ef5350;--tx:#eef3ff;--mut:#9fb3d9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a33}}
+*{box-sizing:border-box}html{scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 60px}
+header{padding:22px 0 8px}h1{margin:0;font-size:26px}h1 span{color:var(--ac)}
+.sub{color:var(--mut);margin:4px 0 0}
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+#bar div{height:8px;background:var(--line);border-radius:8px;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .3s}
+#bar small{color:var(--mut)}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:18px 0}
+h2{margin:0 0 4px;font-size:20px}h2 em{font-style:normal;color:var(--ac)}
+.ins{color:var(--mut);margin:0 0 12px}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 16px;background:var(--ac);color:#1b1200;font-weight:700}
+button.sec{background:transparent;color:var(--tx);border:1px solid var(--line)}
+button:disabled{opacity:.5;cursor:default}
+#card{min-height:200px;border:2px solid var(--line);border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;cursor:pointer;background:#10203f}
+#card .big{font-size:30px;font-weight:800}#card .big b,.w b{color:var(--ac)}#card .tip{color:var(--mut);font-size:14px;margin-top:6px}
+.row{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:10px;flex-wrap:wrap}
+.q{display:flex;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:700;font-size:14px}
+.b{flex:1;min-width:0}.ru{color:var(--mut);font-size:14px}
+.w{font-size:24px;font-weight:700;letter-spacing:.5px;word-break:break-word}
+.gap{display:inline-block;width:46px;border-bottom:3px solid var(--ac);margin:0 2px}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.opts button{background:#10203f;color:var(--tx);border:1px solid var(--line);min-width:64px;font-size:18px}
+.opts button.good{background:var(--ok);color:#06210f;border-color:var(--ok)}.opts button.bad{background:#4a1f26;color:#ffb3b0;border-color:var(--bad)}
+input[type=text]{font:inherit;font-size:18px;padding:9px 12px;border-radius:10px;border:2px solid var(--line);background:#10203f;color:var(--tx);width:min(100%,260px)}
+input.good{border-color:var(--ok)}input.bad{border-color:var(--bad)}
+.fb{min-height:20px;font-size:14px;margin-top:6px}.fb.g{color:var(--ok)}.fb.r{color:#ff8f8c}
+#res pre{white-space:pre-wrap;background:#10203f;border-radius:10px;padding:12px;font-size:13px;max-height:260px;overflow:auto}
+#score{font-size:22px;font-weight:800}
+</style></head><body><div class="wrap">
+<header><h1>Gadgets <span>Spelling</span></h1><p class="sub">Правописание слов по теме «Гаджеты». Главное — трудные буквосочетания: <b style="color:var(--ac)">ph, ea, ou, ey, oa, alk, rch, ct</b></p></header>
+<div id="bar"><div><i id="pf"></i></div><small id="pt"></small></div>
+
+<section id="s0"><h2><em>0.</em> Карточки</h2>
+<p class="ins">Прочитай слово, нажми 🔊 и повтори вслух. Потом нажми на карточку — увидишь картинку и перевод. Жёлтые буквы — самые сложные.</p>
+<div id="card"></div>
+<div class="row"><button class="sec" id="prev">← Назад</button><button id="say">🔊 Слушать</button><button class="sec" id="next">Дальше →</button></div>
+<p class="ins" id="cn" style="text-align:center;margin:8px 0 0"></p></section>
+
+<section><h2><em>1.</em> Выбери буквосочетание</h2><p class="ins">Какие буквы пропущены? Выбери правильный вариант.</p><div id="t1"></div></section>
+<section><h2><em>2.</em> Найди ошибку</h2><p class="ins">В слове есть ошибка. Напиши слово правильно. У тебя 3 попытки.</p><div id="t2"></div></section>
+<section><h2><em>3.</em> Слушай и пиши</h2><p class="ins">Нажми 🔊, послушай и напиши слово целиком. Можно слушать сколько хочешь.</p><div id="t3"></div></section>
+
+<section id="res"><h2><em>Результат</em></h2><div id="score"></div><p class="ins" id="sd"></p>
+<button id="copy">Скопировать учителю</button> <button class="sec" id="reset">Начать заново</button>
+<p class="fb g" id="cm"></p><textarea id="ta" readonly style="display:none;width:100%;height:160px;margin-top:8px"></textarea>
+<details><summary class="ins">Показать отчёт</summary><pre id="rp"></pre></details></section>
+</div>
+<script>
+const W=[["мобильный телефон","mobile [ph]one"],["планшет","tablet"],["электрическая зубная щётка","ele[ct]ric t[oo][th]brush"],["лифт","lift"],["фонарик","to[rch]"],["электрический вентилятор","ele[ct]ric fan"],["рация","w[alk]ie-t[alk]ie"],["ноутбук","laptop"],["игровая консоль","games con[s]ole"],["принтер","printer"],["клавиатура","k[ey]b[oa]rd"],["компьютерная мышь","m[ou]se"],["камера","cam[er]a"],["компьютер","computer"],["телевизор","TV"],["колонки","sp[ea]kers"],["наушники-вкладыши","[ear][ph]ones"],["наушники","h[ea]d[ph]ones"]];
+const pl=s=>s.replace(/[\[\]]/g,''),hl=s=>s.replace(/\[(.*?)\]/g,'<b>$1</b>');
+const ruOf=p=>(W.find(w=>pl(w[1])==p)||[''])[0];
+const T1=[["mobile [..]one","ph",["ph","f","pf"],"мобильный телефон"],["ear[..]ones","ph",["ph","f","fh"],"наушники-вкладыши"],["t[..]thbrush","oo",["oo","ou","u"],"зубная щётка"],["m[..]se","ou",["ou","ow","oo"],"компьютерная мышь"],["sp[..]kers","ea",["ea","ee","ie"],"колонки"],["h[..]dphones","ea",["ea","ee","e"],"наушники"],["k[..]board","ey",["ey","ay","ei"],"клавиатура"],["keyb[..]rd","oa",["oa","or","ao"],"клавиатура"],["w[..]ie-talkie","alk",["alk","ock","olk"],"рация"],["to[..]","rch",["rch","rtch","rsh"],"фонарик"],["ele[..]ric fan","ct",["ct","kt","cc"],"электрический вентилятор"],["games con[..]ole","s",["s","c","ss"],"игровая консоль"],["cam[..]a","er",["er","ar","or"],"камера"]];
+const T2=[["mobile fone","mobile phone"],["walky-talky","walkie-talkie"],["kebord","keyboard"],["hedphones","headphones"],["spiakers","speakers"],["mowse","mouse"],["earfones","earphones"],["torsh","torch"],["elektric fan","electric fan"],["gams consol","games console"]].map(x=>[x[0],x[1],ruOf(x[1])]);
+const T3=["mobile phone","electric toothbrush","walkie-talkie","keyboard","mouse","headphones","earphones","speakers","torch","games console","camera","computer"];
+const K='gadgets_sp_v1';let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+S.seen=S.seen||[];S.it=S.it||{};const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+const norm=s=>s.toLowerCase().trim().replace(/[-\s]+/g,' ');
+const ITEMS=[];
+T1.forEach((x,i)=>ITEMS.push({id:'a'+i,t:1,w:x[0],ans:x[1],o:x[2],ru:x[3],i}));
+T2.forEach((x,i)=>ITEMS.push({id:'b'+i,t:2,w:x[0],ans:x[1],ru:x[2],i}));
+T3.forEach((x,i)=>ITEMS.push({id:'c'+i,t:3,ans:x,ru:ruOf(x),i}));
+const st=it=>S.it[it.id]||(S.it[it.id]={a:0,first:null,ok:false,shown:false,log:[],fb:''});
+const done=it=>{const s=st(it);return s.ok||s.shown};
+function draw(it){
+ const s=st(it),d=done(it);let h='';
+ if(it.t==1){
+  const word=d?hl(it.w.replace('[..]','['+it.ans+']')):it.w.replace('[..]','<i class="gap"></i>');
+  h=`<div class="ru">${it.ru}</div><div class="w">${word}</div><div class="opts">`+it.o.map(o=>`<button data-o="${o}" data-id="${it.id}" class="${s.log.includes(o)?'bad':(s.ok&&o==it.ans?'good':'')}" ${s.log.includes(o)||d?'disabled':''}>${o}</button>`).join('')+`</div>`;
+ }else{
+  const top=it.t==2?`<div class="w">${d?it.ans:it.w}</div><div class="ru">${it.ru}</div>`:`<div class="row" style="justify-content:flex-start;margin:0 0 8px"><button data-h="${it.ans}" class="sec">🔊 Слушать</button>${s.a>0||d?`<span class="ru">${it.ru}</span>`:''}</div>${d?`<div class="w">${it.ans}</div>`:''}`;
+  h=top+(d?'':`<div class="row" style="justify-content:flex-start"><input type="text" id="in${it.id}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Напиши слово"><button data-c="${it.id}">Проверить</button></div>`);
+ }
+ h+=`<div class="fb ${s.ok?'g':'r'}">${s.fb||''}</div>`;
+ const el=$('q'+it.id);el.innerHTML=`<div class="n">${it.i+1}</div><div class="b">${h}</div>`;
+}
+function build(){['t1','t2','t3'].forEach((id,k)=>{$(id).innerHTML=ITEMS.filter(x=>x.t==k+1).map(x=>`<div class="q" id="q${x.id}"></div>`).join('')});ITEMS.forEach(draw)}
+function pick(it,o){const s=st(it);if(done(it))return;s.a++;if(s.first===null)s.first=o;
+ if(o==it.ans){s.ok=true;s.fb=s.a==1?'Верно! С первой попытки.':'Верно! Теперь запомни это сочетание.'}else{s.log.push(o);s.fb='Нет, попробуй другой вариант.'}
+ save();draw(it);upd()}
+function check(it){const s=st(it);if(done(it))return;const inp=$('in'+it.id),v=inp.value;if(!v.trim())return;
+ s.a++;if(s.first===null)s.first=v.trim();
+ if(norm(v)==norm(it.ans)){s.ok=true;s.fb=s.a==1?'Верно! С первой попытки.':'Верно!'}
+ else{s.log.push(v.trim());
+  if(s.a>=3){s.shown=true;s.fb='Правильно: '+it.ans+'. Повтори это слово ещё раз.'}
+  else s.fb=s.a==1?`Не совсем. В слове ${it.ans.replace(/[- ]/g,'').length} букв. Проверь сложные сочетания.`:`Подсказка: слово начинается на «${it.ans.slice(0,3)}…»`}
+ save();draw(it);if(!done(it)){const n=$('in'+it.id);n.value=v;n.classList.add('bad');n.focus()}upd()}
+const ICONS=['<rect x="20" y="6" width="24" height="52" rx="5"/><path d="M28 50h8"/>','<rect x="8" y="12" width="48" height="40" rx="5"/><path d="M28 46h8"/>','<rect x="28" y="26" width="8" height="30" rx="4"/><rect x="29" y="6" width="6" height="18" rx="3"/><path d="M26 10h3M26 15h3M35 10h3M35 15h3"/><circle cx="32" cy="38" r="1.5"/>','<rect x="14" y="10" width="36" height="46" rx="2"/><path d="M32 10v46M20 3l-4 5h8zM44 8l-4-5h8z"/>','<path d="M22 8h20l-4 14H26z"/><rect x="26" y="22" width="12" height="34" rx="3"/><path d="M32 2v2M18 6l-2-2M46 6l2-2"/>','<circle cx="32" cy="26" r="20"/><circle cx="32" cy="26" r="3"/><path d="M32 23c-2-10 8-10 6-2M35 27c9 4 6 12-1 7M29 28c-9 0-10 9-2 7M32 46v10M20 58h24"/>','<rect x="20" y="20" width="24" height="38" rx="4"/><path d="M36 20V6"/><rect x="25" y="26" width="14" height="10"/><path d="M26 44h2M31 44h2M36 44h2M26 50h2M31 50h2M36 50h2"/>','<rect x="12" y="12" width="40" height="30" rx="3"/><path d="M5 48h54l-4 6H9z"/>','<rect x="6" y="20" width="52" height="26" rx="13"/><path d="M19 27v12M13 33h12"/><circle cx="42" cy="29" r="2.5"/><circle cx="48" cy="36" r="2.5"/>','<rect x="8" y="24" width="48" height="22" rx="3"/><rect x="18" y="8" width="28" height="16"/><rect x="18" y="38" width="28" height="18"/><circle cx="48" cy="31" r="1.5"/>','<rect x="3" y="18" width="58" height="28" rx="4"/><path d="M10 26h44M10 32h44M18 39h28" stroke-dasharray="3 4"/>','<rect x="18" y="6" width="28" height="50" rx="14"/><path d="M32 6v22M18 28h28"/>','<rect x="5" y="20" width="54" height="34" rx="5"/><circle cx="32" cy="37" r="10"/><path d="M22 14h20l2 6H20z"/>','<rect x="8" y="8" width="48" height="34" rx="3"/><path d="M32 42v10M18 56h28"/>','<rect x="5" y="16" width="54" height="34" rx="4"/><path d="M22 6l10 10 10-10M20 56h24"/>','<rect x="16" y="6" width="32" height="52" rx="5"/><circle cx="32" cy="20" r="5"/><circle cx="32" cy="42" r="10"/>','<circle cx="20" cy="22" r="8"/><path d="M20 30v24M44 30v24"/><circle cx="44" cy="22" r="8"/>','<path d="M12 42V32a20 20 0 0 1 40 0v10"/><rect x="7" y="38" width="11" height="18" rx="4"/><rect x="46" y="38" width="11" height="18" rx="4"/>'];
+const ico=i=>`<svg viewBox="0 0 64 64" width="100" height="100" fill="none" stroke="#ff9f1c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${ICONS[i]}</svg>`;
+let ci=0,fl=false;
+function card(){const w=W[ci];$('card').innerHTML=fl?`${ico(ci)}<div class="tip" style="font-size:20px;color:var(--tx);margin-top:8px">${w[0]}</div>`:`<div class="big">${hl(w[1])}</div><div class="tip">нажми, чтобы увидеть картинку и перевод</div>`;$('cn').textContent=(ci+1)+' / '+W.length;if(fl&&!S.seen.includes(ci)){S.seen.push(ci);save()}}
+function upd(){const n=ITEMS.filter(done).length,N=ITEMS.length;$('pf').style.width=(n/N*100)+'%';$('pt').textContent=`Выполнено заданий: ${n} из ${N}`;
+ const f=ITEMS.filter(it=>st(it).ok&&st(it).a==1).length;$('score').textContent=`${f} / ${N} с первой попытки`;
+ $('sd').textContent=n<N?`Выполнено ${n} из ${N}. Закончи все задания, потом отправь отчёт.`:'Все задания выполнены! Отправь отчёт учителю.';$('rp').textContent=report()}
+function line(it){const s=st(it);const q=it.t==1?it.w.replace('[..]','__'):it.t==2?it.w:'(диктовка)';
+ let r=`${it.i+1}. ${q} → ${it.ans}: `;
+ if(!s.a)return r+'не выполнено';
+ if(s.ok&&s.a==1)return r+`✓ с 1-й попытки`;
+ r+=`✗ (${s.log.join(', ')}) `;return r+(s.ok?`→ ✓ исправил сам, попыток: ${s.a}`:`→ не получилось, показан ответ`)}
+function report(){const N=ITEMS.length,f=ITEMS.filter(it=>st(it).ok&&st(it).a==1).length;
+ let t=`Gadgets – Spelling (A1)\nРезультат: ${f}/${N} с первой попытки\nКарточки просмотрены: ${S.seen.length}/${W.length}\n`;
+ [['Задание 1 – выбор буквосочетания',1],['Задание 2 – найди ошибку',2],['Задание 3 – диктовка',3]].forEach(g=>{t+=`\n${g[0]}\n`+ITEMS.filter(x=>x.t==g[1]).map(line).join('\n')+'\n'});
+ const bad=ITEMS.filter(it=>st(it).a>1||(st(it).a&&!st(it).ok)).map(it=>it.ans);
+ t+=`\nЧто стоит повторить: ${bad.length?[...new Set(bad)].join(', '):'ошибок нет'}`;return t}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.o)pick(ITEMS.find(x=>x.id==t.dataset.id),t.dataset.o);
+ else if(t.dataset.c)check(ITEMS.find(x=>x.id==t.dataset.c));
+ else if(t.dataset.h)say(t.dataset.h)});
+document.addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id&&e.target.id.startsWith('in')){const it=ITEMS.find(x=>'in'+x.id==e.target.id);if(it)check(it)}});
+$('card').onclick=()=>{fl=!fl;card();if(fl)say(pl(W[ci][1]))};
+$('prev').onclick=()=>{ci=(ci+W.length-1)%W.length;fl=false;card()};
+$('next').onclick=()=>{ci=(ci+1)%W.length;fl=false;card()};
+$('say').onclick=()=>say(pl(W[ci][1]));
+$('copy').onclick=()=>{const t=report();const ok=()=>{$('cm').textContent='Результаты скопированы. Теперь отправь их учителю.'};
+ const fb=()=>{const a=$('ta');a.style.display='block';a.value=t;a.select();try{document.execCommand('copy')?ok():$('cm').textContent='Выдели текст ниже и скопируй вручную.'}catch(x){$('cm').textContent='Выдели текст ниже и скопируй вручную.'}};
+ try{navigator.clipboard.writeText(t).then(ok,fb)}catch(x){fb()}};
+$('reset').onclick=()=>{if(confirm('Начать заново? Все ответы сотрутся.')){try{localStorage.removeItem(K)}catch(e){}S={seen:[],it:{}};ci=0;fl=false;build();card();upd();$('cm').textContent='';$('ta').style.display='none'}};
+build();card();upd();
+</script></body></html>
