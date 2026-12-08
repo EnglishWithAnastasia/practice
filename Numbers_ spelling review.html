@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Numbers: spelling review</title>
+<meta name="claude:search" content="Interactive English homework on spelling cardinal and ordinal numbers and years. Audio flashcards, a short rule box, gap-fill, typing tasks, a listen-and-write dictation and a copy-to-teacher report. Looks like a clean card-based worksheet.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f5fb;--card:#fff;--ink:#1c2233;--mut:#5a6479;--acc:#4f46e5;--acc2:#eceeff;--ok:#16794a;--okb:#e2f5ea;--bad:#b42318;--badb:#fde8e6;--ln:#dde1ee;--hl:#fff3c4;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10131b;--card:#1a1f2c;--ink:#e8ebf5;--mut:#9aa4bb;--acc:#8b86ff;--acc2:#262b45;--ok:#5fd39a;--okb:#16352a;--bad:#ff8a80;--badb:#3d1f1d;--ln:#2d3446;--hl:#4a4116;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10131b;--card:#1a1f2c;--ink:#e8ebf5;--mut:#9aa4bb;--acc:#8b86ff;--acc2:#262b45;--ok:#5fd39a;--okb:#16352a;--bad:#ff8a80;--badb:#3d1f1d;--ln:#2d3446;--hl:#4a4116;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:24px;margin:8px 0 2px}h2{font-size:18px;margin:0 0 6px}.sub{color:var(--mut);margin:0 0 14px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0;font-size:13px;color:var(--mut)}
+.bar div{height:6px;background:var(--ln);border-radius:9px;margin-top:4px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+section{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:16px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:8px 0 14px}
+.tile{font:inherit;color:var(--ink);background:var(--acc2);border:1px solid var(--ln);border-radius:12px;min-height:74px;padding:8px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tile b{font-size:21px}.tile i{font-style:normal;font-size:15px;color:var(--acc);font-weight:600;min-height:20px}.tile.on{border-color:var(--acc);background:var(--card)}.tile.on b{font-size:13px;color:var(--mut)}
+.deck{max-width:520px;margin:10px auto 4px}.fc{perspective:1000px;height:240px;cursor:pointer}.fi{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}.fc.fl .fi{transform:rotateY(180deg)}.ff,.fb2{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--ln);border-radius:16px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 14px rgba(0,0,0,.1)}.fb2{transform:rotateY(180deg);background:var(--acc2)}.ff b{font-size:56px}.fb2 b{font-size:44px;color:var(--acc)}.tg{position:absolute;top:12px;left:16px;font-size:12px;color:var(--mut)}.dn{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.rule{border:2px solid var(--acc);border-radius:12px;padding:12px 14px;margin:10px 0;background:var(--acc2)}.rule p{margin:4px 0}
+.x{background:var(--hl);border-radius:4px;padding:0 2px;font-weight:700}
+.q{display:grid;grid-template-columns:90px 1fr auto;gap:6px 10px;align-items:center;padding:9px 0;border-top:1px solid var(--ln)}
+.q .d{font-weight:700;font-size:18px}.q.ok{background:var(--okb)}.q.bad{background:var(--badb)}.q{border-radius:8px;padding-left:6px;padding-right:6px}
+.fb{grid-column:1/-1;font-size:14px;min-height:0}.q.ok .fb{color:var(--ok)}.q.bad .fb,.q .fb.w{color:var(--bad)}
+input{font:inherit;font-size:17px;color:var(--ink);background:var(--card);border:1px solid var(--ln);border-radius:8px;padding:6px 8px;max-width:100%;width:150px}
+.q.y input{width:min(100%,260px)}
+button.go,button.big{font:inherit;font-weight:600;color:#fff;background:var(--acc);border:0;border-radius:10px;padding:8px 14px;cursor:pointer}button:disabled{opacity:.45;cursor:default}
+button.sp{font:inherit;background:var(--acc2);border:1px solid var(--ln);border-radius:8px;cursor:pointer;padding:4px 9px;color:var(--ink)}
+button.big{padding:12px 20px;font-size:17px;margin:6px 8px 6px 0}button.ghost{background:var(--acc2);color:var(--ink);border:1px solid var(--ln)}
+textarea{width:100%;height:190px;font:13px/1.4 ui-monospace,monospace;background:var(--card);color:var(--ink);border:1px solid var(--ln);border-radius:10px;padding:8px}
+@media(max-width:480px){.q{grid-template-columns:70px 1fr}.q button.go{grid-column:1/-1}}
+</style></head><body><main>
+<h1>Numbers: spelling review</h1>
+<p class="sub">Cardinal and ordinal numbers + years. Сначала карточки, потом правила, потом задания.</p>
+<div class="bar"><span id="pt">0 / 0</span><div><i id="pb"></i></div></div>
+
+<section><h2>1. Карточки: смотри и слушай</h2>
+<p class="sub">Как в Quizlet: на карточке цифра, нажми на неё — карточка перевернётся, ты увидишь слово и услышишь его. Листай стрелками ← → (или кнопками). Повтори вслух и запомни написание.</p>
+<div class="deck"><div class="fc" id="fc"><div class="fi"><div class="ff"><span class="tg" id="tg1"></span><b id="ft"></b><span class="sub">нажми, чтобы перевернуть</span></div><div class="fb2"><span class="tg" id="tg2"></span><b id="fw"></b><button class="sp" id="fs">🔊 ещё раз</button></div></div></div><div class="dn"><button class="sp" id="pv">←</button><span id="cn"></span><button class="sp" id="nx">→</button><button class="sp" id="sh">Перемешать</button></div></div></section>
+
+<section><h2>2. Правила: что добавляется, а что пропадает</h2>
+<div class="rule">
+<p><b>Cardinal: -teen и -ty</b></p>
+<p>four → four<span class="x">teen</span>, но four → f<span class="x">o</span>rty (буква <span class="x">u</span> исчезает!)</p>
+<p>three → <span class="x">thir</span>teen, <span class="x">thir</span>ty &nbsp;·&nbsp; five → <span class="x">fif</span>teen, <span class="x">fif</span>ty (ve → f)</p>
+<p>two → <span class="x">twel</span>ve, <span class="x">twen</span>ty &nbsp;·&nbsp; eight → <span class="x">eigh</span>t (буквы gh не произносятся)</p>
+<p><b>Ordinal: добавляем -th</b></p>
+<p>four → four<span class="x">th</span> &nbsp;·&nbsp; eleven → eleven<span class="x">th</span> &nbsp;·&nbsp; five → fi<span class="x">fth</span> &nbsp;·&nbsp; twelve → twel<span class="x">fth</span> &nbsp;·&nbsp; nine → nin<span class="x">th</span> (e исчезает)</p>
+<p>twenty → twent<span class="x">ieth</span> &nbsp;·&nbsp; thirty → thirt<span class="x">ieth</span> (y → ie + th)</p>
+<p>Особые: <span class="x">first</span>, <span class="x">second</span>, <span class="x">third</span></p>
+<p><b>Сложные сочетания:</b> hun<span class="x">dre</span>d · thous<span class="x">and</span> · mi<span class="x">ll</span>ion · <span class="x">eigh</span>t</p>
+</div></section>
+
+<div id="tasks"></div>
+
+<section id="res" hidden><h2>Результат</h2><p id="score" class="sub"></p>
+<button class="big" id="cp">Скопировать учителю</button><button class="big ghost" id="rs">Начать заново</button>
+<p id="cpm" class="sub"></p><textarea id="rep" readonly hidden></textarea></section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const C=[["1","one"],["2","two"],["3","three"],["4","four"],["8","eight"],["12","twelve"],["13","thirteen"],["14","fourteen"],["15","fifteen"],["20","twenty"],["30","thirty"],["40","forty"],["50","fifty"],["100","hundred"],["1 000","thousand"],["1 000 000","million"]];
+const O=[["1st","first"],["2nd","second"],["3rd","third"],["4th","fourth"],["5th","fifth"],["9th","ninth"],["11th","eleventh"],["12th","twelfth"],["20th","twentieth"],["30th","thirtieth"]];
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-GB";u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+function tiles(a,id){a.forEach(([d,w])=>{const b=document.createElement("button");b.className="tile";b.innerHTML="<b>"+d+"</b><i></i>";b.onclick=()=>{const on=b.classList.toggle("on");b.querySelector("i").textContent=on?w:"";if(on)say(w)};$(id).append(b)})}
+const DK=C.map(x=>[...x,"Cardinal"]).concat(O.map(x=>[...x,"Ordinal"]));let di=0;
+function fill(){const c=DK[di];$("#ft").textContent=c[0];$("#fw").textContent=c[1];$("#tg1").textContent=$("#tg2").textContent=c[2];$("#cn").textContent=(di+1)+" / "+DK.length}
+function go(n){const f=$("#fc"),was=f.classList.contains("fl");f.classList.remove("fl");di=(di+n+DK.length)%DK.length;setTimeout(fill,was?220:0)}
+$("#fc").onclick=()=>{if($("#fc").classList.toggle("fl"))say(DK[di][1])};
+$("#fs").onclick=e=>{e.stopPropagation();say(DK[di][1])};
+$("#nx").onclick=()=>go(1);$("#pv").onclick=()=>go(-1);
+$("#sh").onclick=()=>{for(let i=DK.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[DK[i],DK[j]]=[DK[j],DK[i]]}di=0;go(0)};
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);else if(e.key===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();$("#fc").click()}});
+fill();
+const F=(d,p,m,s)=>({d,pre:p,suf:s,ans:[p+m+s],sz:m.length+1});
+const T=(d,w)=>({d,ans:[w],sz:12});
+const Y=(d,...a)=>({d,ans:a,y:1});
+const D=w=>({dict:1,ans:[w],sz:20});
+const Q=[],SEC=[];
+const add=(t,n,it)=>{SEC.push({t,n,from:Q.length,len:it.length});Q.push(...it)};
+add("3. Вставь пропущенные буквы","Допиши недостающую часть слова. Две попытки на каждое.",[F("40","f","or","ty"),F("14","four","teen",""),F("15","","fif","teen"),F("50","","fif","ty"),F("13","","thir","teen"),F("30","","thir","ty"),F("12","tw","el","ve"),F("8","","eigh","t"),F("1 000 000","mi","ll","ion"),F("100","hun","dre","d")]);
+add("4. Напиши порядковое числительное","Ordinal: 5th = fifth. Помни про -th, потерянные буквы и ie.",[T("4th","fourth"),T("5th","fifth"),T("9th","ninth"),T("11th","eleventh"),T("12th","twelfth"),T("3rd","third"),T("20th","twentieth"),T("30th","thirtieth")]);
+add("5. Годы: напиши словами","Годы читаем по две цифры: 1995 → 19 | 95 → nineteen ninety-five. Если в конце 0 и цифра: 1801 → eighteen <i>oh</i> one. Круглые сотни: 1500 → fifteen <i>hundred</i>. После 2000: two thousand (and) nine.",[Y("1995","nineteen ninety-five"),Y("1801","eighteen oh one","eighteen o one"),Y("1500","fifteen hundred"),Y("2000","two thousand"),Y("2009","two thousand nine"),Y("1886","eighteen eighty-six"),Y("1900","nineteen hundred")]);
+add("6. Диктант: послушай и напиши","Нажми 🔊 и напиши то, что слышишь. Самые сложные: forty или fourteen? fifth, twelfth, thirtieth...",["fourteen","forty","fifth","ninth","twelfth","thirtieth","thousand","nineteen ninety-five"].map(D));
+const KEY="numspell-v1";let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const norm=s=>s.toLowerCase().replace(/-/g," ").replace(/\band\b/g," ").replace(/\s+/g," ").trim();
+const full=(q,v)=>(q.pre||"")+v+(q.suf||"");
+function row(q,i){const l=q.dict?`<button class="sp" onclick="say(Q[${i}].ans[0])">🔊 слушать</button>`:`<span class="d">${q.d}</span>`;
+return `<div class="q${q.y||q.dict?" y":""}" id="q${i}"><div>${l}</div><div>${q.pre||""}<input id="i${i}" size="${q.sz}" autocomplete="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter')chk(${i})">${q.suf||""}</div><button class="go" id="b${i}" onclick="chk(${i})">Проверить</button><div class="fb" id="f${i}"></div></div>`}
+$("#tasks").innerHTML=SEC.map(s=>`<section><h2>${s.t}</h2><p class="sub">${s.n}</p>${Q.slice(s.from,s.from+s.len).map((q,k)=>row(q,s.from+k)).join("")}</section>`).join("");
+function chk(i){const q=Q[i];let s=st[i]||(st[i]={a:[],ok:false,done:false});if(s.done)return;const v=$("#i"+i).value.trim();if(!v)return;s.a.push(v);const f=norm(full(q,v));if(q.ans.some(x=>norm(x)==f)){s.ok=s.done=true}else if(s.a.length>=2)s.done=true;save();paint(i);upd()}
+function paint(i){const q=Q[i],s=st[i];if(!s)return;const inp=$("#i"+i),f=$("#f"+i),r=$("#q"+i);inp.value=s.a[s.a.length-1];inp.disabled=s.done;$("#b"+i).disabled=s.done;r.classList.toggle("ok",s.ok);r.classList.toggle("bad",s.done&&!s.ok);f.classList.toggle("w",!s.done);
+const w=q.ans[0];
+f.innerHTML=s.ok?"✓ Верно"+(s.a.length>1?" (со 2-й попытки)":""):s.done?"✗ Правильно: <b>"+w+"</b>":"Не совсем. Есть ещё одна попытка. Подсказка: слов"+(w.includes(" ")?"а":"о")+" начинается на «"+w[0]+"», букв: "+w.replace(/[\s-]/g,"").length;
+if(s.done)f.innerHTML+=` <button class="sp" onclick="say(Q[${i}].ans[0])">🔊</button>`}
+function upd(){const d=Q.filter((_,i)=>st[i]&&st[i].done).length;$("#pt").textContent="Выполнено "+d+" / "+Q.length;$("#pb").style.width=100*d/Q.length+"%";
+if(d===Q.length){const ok=Q.filter((_,i)=>st[i].ok).length,first=Q.filter((_,i)=>st[i].ok&&st[i].a.length===1).length;$("#score").textContent="Верно: "+ok+" из "+Q.length+" (с первой попытки: "+first+")";$("#res").hidden=false}else $("#res").hidden=true}
+function report(){let ok=0,first=0,bad=[];const L=[];SEC.forEach(sc=>{L.push("",sc.t.replace(/^\d+\. /,""));for(let i=sc.from;i<sc.from+sc.len;i++){const q=Q[i],s=st[i],w=q.ans[0];if(!s)continue;if(s.ok){ok++;if(s.a.length===1)first++}else bad.push(w);
+const a=s.a.map(v=>full(q,v)).join(" → ");L.push((q.dict?"слух":q.d)+": "+a+(s.ok?" ✓":" ✗ (верно: "+w+")")+" | попыток: "+s.a.length)}});
+return ["Numbers: spelling review (cardinal, ordinal, years)","Результат: "+ok+"/"+Q.length+" (с 1-й попытки: "+first+")"].concat(L,["","Повторить: "+(bad.length?bad.join(", "):"ошибок нет")]).join("\n")}
+$("#cp").onclick=()=>{const t=report(),ta=$("#rep");ta.value=t;const okm=()=>{$("#cpm").textContent="Результаты скопированы. Теперь отправь их учителю."};
+const fb=()=>{ta.hidden=false;ta.select();try{document.execCommand("copy");okm()}catch(e){$("#cpm").textContent="Выдели текст ниже, скопируй его и отправь учителю."}};
+try{navigator.clipboard.writeText(t).then(okm,fb)}catch(e){fb()}};
+let armed=0;$("#rs").onclick=function(){if(!armed){armed=1;this.textContent="Точно? Нажми ещё раз";setTimeout(()=>{armed=0;this.textContent="Начать заново"},3000);return}
+st={};save();location.reload()};
+Q.forEach((_,i)=>paint(i));upd();
+</script></body></html>
