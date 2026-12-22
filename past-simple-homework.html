@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Past Simple: домашнее задание</title>
+<style>
+:root{--bg:#eef2f8;--card:#fff;--ink:#17233b;--mute:#5a667d;--main:#2849c7;--ok:#137a45;--bad:#b42335;--line:#cfd7e6;--hl:#ffe27a;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,sans-serif}
+header,main{max-width:760px;margin:auto;padding:14px}
+h1{margin:0;font-size:1.7rem}h1 span{background:var(--hl);padding:0 8px}
+nav{display:flex;gap:4px;margin-top:12px}nav button{flex:1;padding:6px 0;border:0;border-bottom:5px solid var(--line);background:none;font:inherit;color:var(--mute);cursor:pointer}
+nav button.on{border-color:var(--main);color:var(--ink);font-weight:700}
+section{background:var(--card);border-radius:14px;padding:18px}h2{margin:0 0 8px;font-size:1.3rem}
+table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--line);padding:4px;text-align:left}
+.item{padding:10px 0;border-bottom:1px solid var(--line)}
+input,textarea{font:inherit;border:2px solid var(--line);border-radius:8px;padding:3px 8px;max-width:100%}
+input{width:9.5em}textarea{width:100%}
+.ok input{border-color:var(--ok);background:#e6f6ec}.bad input{border-color:var(--bad);background:#fdebed}
+.fb{display:block;font-size:.9rem;color:var(--bad)}.ok .fb{color:var(--ok)}
+.btn{font:inherit;font-weight:700;background:var(--main);color:#fff;border:2px solid var(--main);border-radius:10px;padding:9px 18px;margin:14px 8px 0 0;cursor:pointer}
+.alt{background:#fff;color:var(--main)}.small{padding:2px 10px;margin:4px 0;font-size:.85rem}
+.text .item{display:inline;border:0;line-height:2.6}.text .fb{display:inline;margin-left:4px}
+.card{display:flex;flex-direction:column;justify-content:center;gap:8px;width:100%;min-height:200px;background:var(--hl);color:var(--ink);border:0;border-radius:16px;font:inherit;font-size:1.3rem;cursor:pointer}.card b{font-size:1.7rem}summary{margin-top:16px;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+.rule{border-left:5px solid var(--hl);padding-left:12px;margin:14px 0}
+</style></head><body>
+<header><h1>Past Simple: <span>what happened?</span></h1><nav id="nav"></nav></header>
+<main><section id="app"></section><div id="btns"></div></main>
+<script>
+const KEY='ps14-hw-v3';
+const VERBS='be|was / were|быть;become|became|становиться;begin|began|начинать;break|broke|ломать;bring|brought|приносить;buy|bought|покупать;come|came|приходить;do|did|делать;drink|drank|пить;drive|drove|водить;eat|ate|есть;fall|fell|падать;feel|felt|чувствовать;find|found|находить;fly|flew|летать;forget|forgot|забывать;get|got|получать, добираться;give|gave|давать;go|went|идти, ехать;have|had|иметь;know|knew|знать;leave|left|уходить, оставлять;make|made|делать, создавать;meet|met|встречать;put|put|класть;read|read|читать;run|ran|бежать;say|said|сказать;see|saw|видеть;sleep|slept|спать;speak|spoke|говорить;swim|swam|плавать;take|took|брать;tell|told|рассказывать;think|thought|думать;win|won|побеждать;write|wrote|писать'.split(';').map(v=>v.split('|'));
+const V3='been become begun broken brought bought come done drunk driven eaten fallen felt found flown forgotten got given gone had known left made met put read run said seen slept spoken swum taken told thought won written'.split(' ');
+const fresh=()=>VERBS.map((v,i)=>i);
+function speak(t,cb){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace('read, read, read','read, red, red').replace(' / ',', '));u.lang='en-GB';u.rate=.8;if(cb){u.onend=cb;u.onerror=e=>{if(e.error!=='interrupted'&&e.error!=='canceled')cb()};setTimeout(cb,6000)}speechSynthesis.speak(u)}catch(e){if(cb)cb()}}
+const unlocked=()=>Object.keys(S.seen).length>=VERBS.length;
+const ready=()=>flipped&&S.heard[S.deck[0]];
+function heard(i){S.heard[i]=1;save();if(S.step==0&&S.deck[0]===i&&flipped)['yes','no'].forEach(id=>{const b=document.getElementById(id);if(b)b.disabled=false})}
+const forms=i=>`${VERBS[i][0]}, ${VERBS[i][1]}, ${V3[i]}`;
+const hReg='Глагол правильный или нет? Проверь правописание.';
+const hNeg="Отрицание: didn't + начальная форма.";
+const hBe='Кто подлежащее? I/he/she/it: одна форма, you/we/they: другая.';
+const T=[
+{t:'Задание 1. Вторая форма',d:'Напиши прошедшую форму неправильного глагола.',q:'go:went;see:saw;have:had;take:took;buy:bought;make:made;come:came;write:wrote;swim:swam;think:thought'.split(';').map(s=>{const[a,b]=s.split(':');return[a+' → _',b,'Вспомни список неправильных глаголов.']})},
+{t:'Задание 2. was / were',d:"Вставь was, were, wasn't или weren't. (−) значит отрицание, ? значит вопрос.",q:[
+['I _ at home yesterday.','was',hBe],['They _ at school last Sunday. (−)',"weren't",hBe],['My parents _ in Rome in 2024.','were',hBe],['It _ cold yesterday. (−)',"wasn't",hBe],['_ you at the cinema last night? (?)','were',hBe],['Tom _ late on Monday.','was',hBe],['We _ very happy after the match.','were',hBe],['_ your sister at the party? (?)','was',hBe]]},
+{t:'Задание 3. Поставь глагол в прошедшее время',d:'Используй глагол в скобках. (−) значит отрицание.',q:[
+['She _ (play) tennis yesterday.','played',hReg],['We _ (visit) our grandma last week.','visited',hReg],['I _ (go) to bed late.','went',hReg],['He _ (study) English last night.','studied','Согласная + y: что происходит с y?'],['They _ (not watch) TV. (−)',"didn't watch",hNeg],['Dad _ (buy) a new laptop last month.','bought',hReg],['I _ (not do) my homework on Friday. (−)',"didn't do",hNeg+' do здесь смысловой глагол.'],['The bus _ (stop) near our house.','stopped','Короткий глагол: согласная в конце удваивается.'],['Kate _ (not see) the film. (−)',"didn't see",hNeg],['We _ (write) a test two days ago.','wrote',hReg]]},
+{t:'Задание 4. A day at the lake',d:'Это связный рассказ. Измени форму глаголов в скобках.',text:1,q:[
+['Last Saturday _ (be) sunny,','was',hBe],['so my friends and I _ (decide) to go to the lake.','decided',hReg],['We _ (get) up early','got',hReg],['and _ (take) our bikes.','took',hReg],['The road _ (not be) easy,',"wasn't",'Отрицание с be: без did.'],['but we _ (not stop).',"didn't stop",hNeg],['When we _ (arrive),','arrived',hReg],['there _ (be) only two people on the beach.','were','Сколько людей?'],['We _ (swim) for an hour','swam',hReg],['and then _ (eat) sandwiches.','ate',hReg],['Suddenly Max _ (see)','saw',hReg],['that his phone _ (not be) in his bag.',"wasn't",'Отрицание с be: без did.'],['We _ (look) everywhere,','looked',hReg],['but we _ (not find) it.',"didn't find",hNeg],['Max _ (be) very upset.','was',hBe],['In the evening we _ (come) home,','came',hReg],['and his mum _ (give) him the phone.','gave',hReg],['He _ (not take) it with him that morning!',"didn't take",hNeg]]}];
+const Q=['What did you do last weekend?','Where were you yesterday evening?','What did you eat for breakfast this morning?','What film or video did you watch last week?',"What didn't you do yesterday?",'Where did you go last summer?','Were you happy on your last birthday? Why?'];
+const NAMES=['Карточки','Правило','1','2','3','4','?','Итог'];
+let flipped=false,S={step:0,v:{},a:{},r:{},deck:fresh(),unk:{},heard:{},seen:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+if(!unlocked())S.step=0;
+const norm=s=>(s||'').toLowerCase().replace(/[’‘`]/g,"'").trim().replace(/\s+/g,' ').replace(/[.!?]+$/,'').replace(/did not/,"didn't").replace(/was not/,"wasn't").replace(/were not/,"weren't");
+const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const app=document.getElementById('app'),btns=document.getElementById('btns'),nav=document.getElementById('nav');
+const last=id=>(S.a[id]||[]).slice(-1)[0];
+const good=(id,x)=>last(id)!==undefined&&norm(last(id))===x[1];
+function item(x,id,n){
+ const ok=good(id,x),shown=S.r[id],tries=(S.a[id]||[]).length;
+ const checked=tries&&norm(S.v[id])===norm(last(id));
+ const inp=`<input data-id="${id}" value="${esc(S.v[id])}" aria-label="ответ ${n}" autocomplete="off" autocapitalize="off" spellcheck="false" ${ok||shown?'disabled':''}>`;
+ let fb=ok?'✓':shown?'Ответ: '+x[1]:checked?'✗ '+x[2]:'';
+ if(!ok&&!shown&&tries>1)fb+=` <button class="btn alt small" data-show="${id}">Показать ответ</button>`;
+ return `<div class="item ${ok?'ok':checked&&!shown?'bad':''}">${T[id.split('-')[0]].text?'':n+'. '}${x[0].replace('_',inp)}<span class="fb">${fb}</span></div> `;
+}
+function stats(){let total=0,right=0,first=0;T.forEach((t,i)=>t.q.forEach((x,j)=>{const id=i+'-'+j;total++;if(good(id,x)){right++;if(S.a[id].length==1)first++}}));return{total,right,first}}
+function report(){
+ const s=stats();let r=`Past Simple: домашнее задание\nВерно: ${s.right}/${s.total} (с первой попытки: ${s.first})\n`;
+ T.forEach((t,i)=>{r+=`\n${t.t}\n`;t.q.forEach((x,j)=>{const id=i+'-'+j,a=S.a[id];
+  if(!a){r+=`${j+1}) не проверено${S.v[id]?': '+S.v[id]:''}\n`;return}
+  r+=`${j+1}) ${a.join(' → ')} ${good(id,x)?'✓':'✗ (правильно: '+x[1]+')'}${S.r[id]?' [смотрел ответ]':''}, попыток: ${a.length}\n`})});
+ r+='\nОтветы на вопросы (проверяет учитель)\n';
+ Q.forEach((q,i)=>r+=`${i+1}) ${q}\n${S.v['q'+i]||'нет ответа'}\n`);
+ const u=Object.keys(S.unk);r+=`\nКарточки: пройдено ${VERBS.length-S.deck.length} из ${VERBS.length}\n`;if(u.length)r+=`Нажимал «Не знаю»: ${u.map(i=>forms(i)+' ('+S.unk[i]+')').join('; ')}\n`;
+ return r;
+}
+function render(){
+ nav.innerHTML=NAMES.map((n,i)=>`<button data-go="${i}" ${i&&!unlocked()?'disabled':''} class="${i==S.step?'on':''}" ${i<2||i>5?`style="flex:2"`:''}>${n}</button>`).join('');
+ const p=S.step;let h='';
+ if(p==0){const i=S.deck[0];h='<h2>Неправильные глаголы: карточки</h2><p>Нажми на карточку, чтобы перевернуть. Если не помнишь перевод или формы, жми «Не знаю»: слово вернётся.</p>'+(i===undefined?'<p><b>Все карточки пройдены!</b></p><button class="btn" id="again">Повторить ещё раз</button>':`<p>Осталось в колоде: ${S.deck.length}. Пройдено глаголов: ${Object.keys(S.seen).length} из ${VERBS.length}. Дальше можно перейти, когда пройдёшь все.</p><button class="card" id="flip">${flipped?`<span>${VERBS[i][2]}</span><b>${forms(i)}</b>`:`<b>${VERBS[i][0]}</b>`}</button><button class="btn alt" id="say">🔊 Слушать</button><button class="btn alt" id="no" ${ready()?'':'disabled'}>Не знаю</button><button class="btn" id="yes" ${ready()?'':'disabled'}>Знаю</button><p>Кнопки «Знаю» и «Не знаю» включатся, когда перевернёшь карточку и дослушаешь три формы.</p>`)+'<details><summary>Весь список</summary><table><tr><th>V1</th><th>V2</th><th>V3</th><th>Перевод</th></tr>'+VERBS.map((v,i)=>`<tr><td>${v[0]}</td><td>${v[1]}</td><td>${V3[i]}</td><td>${v[2]}</td></tr>`).join('')+'</table></details>'}
+ if(p==1)h=`<h2>Как строить Past Simple</h2><p>Действие произошло и закончилось в прошлом: <i>yesterday, last week, two days ago, in 2024</i>.</p>
+<div class="rule"><b>Утверждение (+)</b><br>Правильный глагол + <b>-ed</b>: play → played.<br>like → liked, study → studied, stop → stopped.<br>Неправильный: вторая форма: go → went.</div>
+<div class="rule"><b>Отрицание (−)</b><br>did not (didn't) + V1: I <b>didn't go</b>. Не «didn't went».</div>
+<div class="rule"><b>Вопрос (?)</b><br>Did + подлежащее + V1: <b>Did</b> you <b>see</b> it? Yes, I did. / No, I didn't.<br>Where <b>did</b> you <b>go</b>?</div>
+<div class="rule"><b>was / were (глагол be)</b><br>I, he, she, it → <b>was</b>; you, we, they → <b>were</b>.<br>Отрицание: wasn't, weren't. Вопрос: <b>Were</b> you at home? <b>Did здесь не нужен.</b></div>`;
+ if(p>1&&p<6){const i=p-2,t=T[i];h=`<h2>${t.t}</h2><p>${t.d}</p><div class="${t.text?'text':''}">`+t.q.map((x,j)=>item(x,i+'-'+j,j+1)).join('')+'</div><button class="btn" id="check">Проверить</button>'}
+ if(p==6)h='<h2>Ответь на вопросы</h2><p>Расскажи о себе. Пиши по-английски полными предложениями в Past Simple. Ответы проверит учитель.</p>'+Q.map((q,i)=>`<div class="item">${i+1}. ${q}<textarea rows="2" data-id="q${i}" aria-label="ответ ${i+1}">${esc(S.v['q'+i])}</textarea></div>`).join('');
+ if(p==7){const s=stats(),left=Q.filter((q,i)=>!(S.v['q'+i]||'').trim()).length;h=`<h2>Результат: ${s.right} из ${s.total}</h2><p>С первой попытки: ${s.first}. Вопросов без ответа: ${left}.</p><p>Нажми кнопку и отправь текст учителю в мессенджер.</p><button class="btn" id="copy">Скопировать учителю</button><button class="btn alt" id="reset">Начать заново</button><p id="msg" role="status"></p><textarea id="out" rows="10" readonly hidden></textarea>`}
+ app.innerHTML=h;
+ btns.innerHTML=(p?`<button class="btn alt" data-go="${p-1}">Назад</button>`:'')+(p<7?`<button class="btn" data-go="${p+1}" ${unlocked()?'':'disabled'}>Дальше</button>`:'');
+}
+document.addEventListener('input',e=>{const id=e.target.dataset.id;if(id){S.v[id]=e.target.value;save()}});
+function fallback(text){const o=document.getElementById('out'),m=document.getElementById('msg');o.hidden=false;o.value=text;o.select();let done=false;try{done=document.execCommand('copy')}catch(e){}
+ m.textContent=done?'Результаты скопированы. Теперь отправь их учителю.':'Не получилось скопировать автоматически. Выдели текст ниже, скопируй и отправь учителю.'}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.go!==undefined){S.step=+b.dataset.go;save();render();scrollTo(0,0)}
+ else if(b.id=='flip'){flipped=!flipped;render();const i=S.deck[0];speak(flipped?forms(i):VERBS[i][0],flipped?()=>heard(i):null)}
+ else if(b.id=='say'){const i=S.deck[0];speak(flipped?forms(i):VERBS[i][0],flipped?()=>heard(i):null)}
+ else if(b.id=='yes'||b.id=='no'){if(!ready())return;const i=S.deck.shift();S.seen[i]=1;if(b.id=='no'){S.unk[i]=(S.unk[i]||0)+1;S.deck.push(i)}flipped=false;save();render()}
+ else if(b.id=='again'){S.deck=fresh();flipped=false;save();render()}
+ else if(b.id=='check'){const i=S.step-2;T[i].q.forEach((x,j)=>{const id=i+'-'+j,v=(S.v[id]||'').trim();if(!v||good(id,x)||S.r[id])return;const a=S.a[id]=S.a[id]||[];if(norm(v)!==norm(last(id)))a.push(v)});save();render()}
+ else if(b.dataset.show){S.r[b.dataset.show]=1;save();render()}
+ else if(b.id=='copy'){const text=report();if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(text).then(()=>document.getElementById('msg').textContent='Результаты скопированы. Теперь отправь их учителю.',()=>fallback(text));else fallback(text)}
+ else if(b.id=='reset'){if(b.dataset.sure){try{localStorage.removeItem(KEY)}catch(e){}S={step:0,v:{},a:{},r:{},deck:fresh(),unk:{},heard:{},seen:{}};flipped=false;render()}else{b.dataset.sure=1;b.textContent='Точно удалить ответы? Нажми ещё раз'}}
+});
+render();
+</script></body></html>
