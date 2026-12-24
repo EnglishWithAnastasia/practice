@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Roadmap A1 Unit test 5</title>
+<style>
+:root{--bg:#fff6df;--card:#fff;--ink:#3b2314;--red:#e63b2e;--org:#ff9f1c;--grn:#2f8f4e;--ber:#a62a6f;--ok:#dcf5d9;--no:#ffdcd6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg) radial-gradient(#ffd98a 2px,transparent 2px) 0 0/28px 28px;color:var(--ink);font:17px/1.6 "Trebuchet MS",Verdana,sans-serif}
+header{background:var(--red);color:#fff;text-align:center;padding:22px 12px;border-bottom:12px dashed var(--org)}
+h1{margin:0;font:700 clamp(26px,6vw,44px)/1.2 Georgia,serif}
+main{max-width:820px;margin:auto;padding:12px}
+section{background:var(--card);border-radius:22px 22px 8px 8px;padding:18px;margin:18px 0;border-top:8px solid var(--c,var(--org));box-shadow:0 5px 0 #e8c98a}
+h2{margin:0 0 10px;font:700 21px/1.3 Georgia,serif;color:var(--c,var(--ink))}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:2px solid var(--org);background:#fff;border-radius:30px;padding:5px 14px}
+button.on,.main{background:var(--grn);border-color:var(--grn);color:#fff}
+button:disabled{cursor:default}
+select,input{border:0;border-bottom:3px solid var(--org);background:#fff8e8;border-radius:6px;padding:2px 4px;max-width:100%}
+input{width:130px}input.l{width:1.6em;text-align:center;margin:0 2px;padding:2px 0}
+.ok{background:var(--ok)!important;border-color:var(--grn)!important;color:var(--ink)!important}
+.no{background:var(--no)!important;border-color:var(--red)!important;color:var(--ink)!important}
+.row{margin:10px 0}.tabs,.ctr{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+#card{width:100%;min-height:210px;border-radius:50%/22%;border:8px solid var(--org);background:#fffdf5;display:block}
+#card span{display:block;font-size:60px}#card b{font-size:28px}
+.box{border:2px dashed var(--c);border-radius:12px;padding:8px;text-align:center;font-weight:bold}
+.box i{font-style:normal;margin:0 9px;display:inline-block}.box s{opacity:.4}
+input.ans{width:100%;display:block;min-height:38px}.fb{margin-top:8px;font-size:15px}.ex{text-decoration:underline;font-weight:bold}
+.built{min-height:38px;border-bottom:3px solid var(--org);padding:2px 6px;border-radius:6px}
+.chips button{margin:4px 4px 0 0}
+textarea{width:100%;height:260px}
+</style></head><body>
+<header><h1>🍓 Roadmap A1 · Unit test 5 🥐</h1>Сначала повтори карточки, потом выполни тест. Приятного аппетита! 🍽️</header>
+<main>
+<section style="--c:var(--ber)"><h2>🧁 Карточки</h2>
+<div class="tabs" id="tabs"></div>
+<button id="card"></button>
+<div class="ctr"><button id="prev">← Назад</button><button id="say">🔊 Слушать</button><button id="next">Дальше →</button><button id="mix">🔀 Перемешать</button></div>
+<div class="ctr" id="pos"></div></section>
+<div id="test"></div>
+<section style="--c:var(--red)"><h2>🍰 Результат</h2>
+<p id="score"></p>
+<div class="ctr"><button class="main" id="copy">📋 Скопировать учителю</button><button id="reset">Начать заново</button></div>
+<p id="msg" role="status"></p><textarea id="rep" readonly hidden></textarea></section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const D={
+"Дни недели":"📅 Monday=понедельник|📅 Tuesday=вторник|📅 Wednesday=среда|📅 Thursday=четверг|📅 Friday=пятница|🎉 Saturday=суббота|😴 Sunday=воскресенье",
+"Мой день":"⏰ get up=вставать|🥣 have breakfast=завтракать|🏢 go to work=идти на работу|💻 work=работать|🥪 have lunch=обедать|🏠 go home=идти домой|🍝 have dinner=ужинать|📺 watch TV=смотреть телевизор|📚 study=учиться|🛌 go to bed=ложиться спать",
+"Дорога":"🚌 go to work by bus=ездить на работу на автобусе|🚗 drive to my parents' house=ездить на машине к родителям|🚲 cycle to work=ездить на работу на велосипеде|🚕 travel to work=добираться до работы|🚆 go to the office by train=ездить в офис на поезде|⛴️ take a boat to work=добираться на работу на лодке|🚶 walk home=идти домой пешком|👣 go home on foot=идти домой пешком",
+"Транспорт":"🚌 bus=автобус|🚕 taxi=такси|🚗 car=машина|🚲 bike / bicycle=велосипед|🚆 train=поезд|🚤 boat=лодка|⛴️ ferry=паром|✈️ plane=самолёт|🚁 helicopter=вертолёт|🛴 scooter=самокат|🛹 skateboard=скейтборд|🚎 trolleybus=троллейбус|🚇 subway / underground=метро|🚊 tram=трамвай",
+"Еда и напитки":"🍞 bread=хлеб|🧁 cakes / cupcakes=пирожные, кексы|🧀 cheese=сыр|🍗 chicken=курица|🍫 chocolate=шоколад|☕ coffee=кофе|🥚 eggs=яйца|🐟 fish=рыба|🍣 salmon / tuna=лосось / тунец|🥩 meat / steak=мясо / стейк|🥛 milk=молоко|🥗 salad=салат|🥪 sandwiches=сэндвичи|🍬 sugar=сахар|🍵 tea=чай|🍎 apple=яблоко|🍚 rice=рис|🍓 strawberry=клубника|🍲 soup=суп|🍔 burger=бургер|💧 water=вода|🍅 tomato=помидор|🥕 carrot=морковь|🍊 orange=апельсин|🍊 tangerine=мандарин|🍟 chips=картофель фри|🥔 crisps=чипсы|🍌 banana=банан|🥔 potato=картофель"};
+let deck=[],n=0,back=false;
+function show(){const [a,ru]=deck[n].split("="),i=a.indexOf(" ");$("#card").innerHTML=`<span>${a.slice(0,i)}</span><b>${back?ru:a.slice(i+1)}</b><br><small>нажми, чтобы перевернуть</small>`;$("#pos").textContent=`${n+1} / ${deck.length}`}
+function say(){if(!window.speechSynthesis){$("#pos").textContent="Озвучка не поддерживается. Открой в Chrome или Safari.";return}speechSynthesis.cancel();const a=deck[n].split("=")[0],u=new SpeechSynthesisUtterance(a.slice(a.indexOf(" ")+1).replaceAll("/",","));u.lang="en-GB";u.rate=.85;speechSynthesis.speak(u)}
+function go(k){n=(n+k+deck.length)%deck.length;back=false;show();say()}
+Object.keys(D).forEach((k,i)=>{const b=document.createElement("button");b.textContent=k;b.onclick=()=>{deck=D[k].split("|");n=0;back=false;show();document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x==b))};$("#tabs").append(b);if(!i)b.onclick()});
+$("#card").onclick=()=>{back=!back;show()};$("#say").onclick=say;$("#prev").onclick=()=>go(-1);$("#next").onclick=()=>go(1);$("#mix").onclick=()=>{deck.sort(()=>Math.random()-.5);n=0;back=false;show()};
+
+/* {n} = пропуск, ответы по порядку номеров */
+const ex=(t,type,hint,lines,a,o={})=>({t,type,hint,lines,a,...o});
+const E=[
+ex("1 Choose the correct alternatives.","c","at + время; on + день; from … to …; отрицание: don't + глагол.",
+["1 I go to work <span class=ex>at</span> / on 9 o'clock.","2 They {2} have lunch in the restaurant.","3 We work from 9 a.m. {3} 6 p.m.","4 I work {4} Mondays and Tuesdays.","5 They {5} dinner at home.","6 We don't {6} on Sundays.","7 I study {7} 7 to 8.30."],
+{2:"don't",3:"to",4:"on",5:"don't have",6:"work",7:"from"},{o:{2:["no","don't"],3:["at","to"],4:["on","to"],5:["have not","don't have"],6:["no work","work"],7:["from","at"]}}),
+ex("2 Complete the conversations with the words in the box.","s","Смотри на слова до и после пропуска. by + транспорт; How…? — как; What time…? — во сколько.",
+["A: <span class=ex>Do</span> they go to work by {2}?","B: No, they {3}.","<br>A: {4} do you travel to university?","B: I {5}.","<br>A: Do you {6} by bus with your friends?","B: Yes, I {7}.","<br>A: {8} time do you go to class?","B: I {9} home at 8.15. I {10} at 8.45."],
+{2:"train",3:"don't",4:"How",5:"cycle",6:"travel",7:"do",8:"What",9:"leave",10:"arrive"},{box:["arrive","cycle","do","Do","don't","How","leave","train","travel","What"],used:"Do"}),
+ex("3 Put the words in the correct order to make sentences and questions.","o","Вопрос: How often + do/are + подлежащее. always / never / sometimes: перед обычным глаголом, после am/is/are.",
+["1 <span class=ex>How often are you late for class</span>?","2 {2}.","3 {3}.","4 {4}?","5 {5}.","6 {6}?"],
+{2:["I sometimes work on Saturdays","Sometimes I work on Saturdays","I work on Saturdays sometimes"],3:"My brother and sister always get up late",4:"How often do you drink coffee",5:"They never have lunch at home",6:"How often are they early for work"},
+{w:{2:"work/sometimes/on/I/Saturdays",3:"late/always/brother/My/and sister/get up",4:"often/you/How/drink/do/coffee",5:"have/never/at/home/lunch/They",6:"for/are/early/How/they/often/work"}}),
+ex("4 Complete the text with the correct words. The first letters are given.","i","Вспомни карточки «Мой день» и «Дни недели». Проверь написание.",
+["I'm a teacher at university. On <span class=ex>Mondays</span>, I <span class=ex>get up</span> at 6 o'clock. I have <b>b</b>{3} at 6.30 and I go to work at 8 o'clock. I have <b>l</b>{4} at 12.30 and I go home at 4.45. I have <b>d</b>{5} with my family at 7 o'clock. I <b>w</b>{6} TV and <b>g</b>{7} to bed at 11. On <b>F</b>{8}, I go to a class and I <b>s</b>{9} Japanese."],
+{3:"breakfast",4:"lunch",5:"dinner",6:"watch",7:"go",8:"Fridays",9:"study"}),
+ex("5 Match the sentence halves.","s","Сначала найди глагол: drive, arrive at, travel by, take.",
+["1 My brother and I <span class=ex>d</span>","2 We drive to work {2}","3 They arrive at {3}","4 On Saturdays and Sundays, I {4}","5 I travel by {5}","6 At 7.30 I go to the station and take {6}","<br>a cycle in the park.<br>b bus to work.<br>c the office at 9 o'clock.<br><s>d always leave home at 8.30.</s><br>e by car.<br>f the train."],
+{2:"e",3:"c",4:"a",5:"b",6:"f"},{box:["a","b","c","e","f"],hide:1}),
+ex("6 Complete the food and drink words.","l","Открой карточки «Еда и напитки», послушай слово, потом напиши по памяти.",
+["1 c <span class=ex>h</span> ee <span class=ex>s e</span>","2 {2}","3 {3}","4 {4}","5 {5}","6 {6}","7 {7}","8 {8}","9 {9}"],
+{2:"sugar",3:"sandwiches",4:"chocolate",5:"bread",6:"salad",7:"coffee",8:"chicken",9:"fish"},
+{p:{2:"s_g__",3:"__ndw__h__",4:"ch___l___",5:"b_e_d",6:"s___d",7:"c_ff__",8:"ch__k__",9:"f__h"}}),
+ex("7 Complete the conversation in a café with the words in the box.","s","I'd like = I would like. a cup of…, a bottle of… How much…? — сколько стоит.",
+["A: What <span class=ex>would</span> you like?","B: {2} like a salad, please.","A: Would you like a {3}?","B: Yes, {4}. I'd like a {5} of coffee and a {6} of water.","A: Would you {7} black or white coffee?","B: White, please.","A: Would you like {8}?","B: No, {9}. How {10} is that?","A: {11} £7.25, please."],
+{2:"I'd",3:"drink",4:"please",5:"cup",6:"bottle",7:"like",8:"sugar",9:"thank you",10:"much",11:"That's"},{box:["bottle","cup","drink","I'd","like","much","please","sugar","thank you","That's","would"],used:"would"})];
+
+const KEY="roadmapA1u5";let S={v:{},h:{}};
+try{S=JSON.parse(localStorage.getItem(KEY))||S}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const norm=s=>(s||"").toLowerCase().replace(/[’`]/g,"'").replace(/[.?!,]/g,"").replace(/\s+/g," ").trim();
+const good=(e,i,v)=>{const a=[].concat(e.a[i]).map(norm);if(e.type=="i"){const f={3:"b",4:"l",5:"d",6:"w",7:"g",8:"f",9:"s"}[i];return a.includes(norm(v))||a.includes(f+norm(v))}return a.includes(norm(v))};
+function st(x,i){const h=S.h[x+"."+i]||[];if(h.length&&good(E[x],i,h.at(-1)))return"ok";return h.length>=3?"shown":h.length?"tried":""}
+function control(x,i){const e=E[x],k=x+"."+i,v=S.v[k]||"",s=st(x,i),lock=s=="ok"||s=="shown",c=s=="ok"?"ok":s&&v==S.h[k].at(-1)?"no":"",d=lock?"disabled":"",q=t=>t.replaceAll('"',"&quot;");
+let h="";
+if(e.type=="c")h=e.o[i].map(o=>`<button data-k="${k}" data-v="${q(o)}" class="${v==o?c||"on":""}" ${d}>${o}</button>`).join(" / ");
+else if(e.type=="s")h=`<select data-k="${k}" class="${c}" ${d} aria-label="пропуск ${i}"><option value="">${i} …</option>${e.box.filter(w=>w!=e.used).map(w=>`<option ${v==w?"selected":""}>${w}</option>`).join("")}</select>`;
+else if(e.type=="i")h=`<input data-k="${k}" class="${c}" value="${q(v)}" ${d} autocapitalize="off" autocomplete="off">`;
+else if(e.type=="l"){let j=0;h=[...e.p[i]].map(ch=>ch=="_"?`<input class="l ${c}" maxlength="1" data-k="${k}" data-j="${j}" value="${q((S.v[k+"l"]||[])[j++]||"")}" ${d} autocapitalize="off" autocomplete="off">`:ch).join("")}
+else{const used=S.v[k+"o"]||[],w=e.w[i].split("/");h=`<div class="built ${c}">${used.map(j=>w[j]).join(" ")}</div><div class="chips">${w.map((t,j)=>`<button data-k="${k}" data-w="${j}" ${d||used.includes(j)?"disabled":""}>${t}</button>`).join("")}${d?"":`<button data-k="${k}" data-undo="1">⌫ стереть слово</button>`}</div>`}
+return h+(s=="shown"?` <b>✔ ${[].concat(e.a[i])[0]}</b>`:"")}
+const OQ=[1,4,6];
+function openQ(){return `<p><b>✍️ Теперь ответь на эти вопросы по-английски.</b></p>`+OQ.map(n=>{const open=n==1||["ok","shown"].includes(st(2,n)),q=n==1?"How often are you late for class":E[2].a[n];return `<label class="row" style="display:block">${n}) ${open?q+"?":"сначала составь вопрос № "+n}<input class="ans" data-k="q${n}" value="${(S.v["q"+n]||"").replaceAll("&","&amp;").replaceAll('"',"&quot;")}" ${open?"":"disabled"} autocomplete="off" aria-label="ответ на вопрос ${n}"></label>`}).join("")}
+function render(){$("#test").innerHTML=E.map((e,x)=>{const ids=Object.keys(e.a),bad=ids.filter(i=>["tried","shown"].includes(st(x,i))),used=ids.map(i=>S.v[x+"."+i]).concat(e.used);
+return `<section style="--c:var(--${["red","grn","ber"][x%3]})"><h2>${["🍅","🥑","🍇","🥐","🍒","🧀","☕"][x]} ${e.t}</h2>${e.box&&!e.hide?`<p class="box">${e.box.map(w=>`<i>${used.includes(w)?`<s>${w}</s>`:w}</i>`).join("")}</p>`:""}${e.lines.map(l=>`<div class="row">${l.replace(/\{(\d+)\}/g,(m,i)=>control(x,i))}</div>`).join("")}<button class="main" data-check="${x}">Проверить</button><div class="fb">${bad.length?`Исправь или посмотри: № ${bad.join(", ")}.<br>💡 ${e.hint}<br>После 3 попыток появится ответ.`:ids.every(i=>st(x,i)=="ok")?"🌟 Всё верно!":""}</div>${x==2?openQ():""}</section>`}).join("");total()}
+function total(){let ok=0,first=0,all=0;E.forEach((e,x)=>Object.keys(e.a).forEach(i=>{all++;if(st(x,i)=="ok"){ok++;if(S.h[x+"."+i].length==1)first++}}));$("#score").innerHTML=`<b>${ok} / ${all}</b> верно, с первой попытки: ${first}. Засчитываются только проверенные ответы.`;return[ok,first,all]}
+$("#test").addEventListener("input",ev=>{const t=ev.target,k=t.dataset.k;if(!k||t.tagName=="BUTTON")return;t.classList.remove("no");
+if(t.classList.contains("l")){const all=[...document.querySelectorAll(`input[data-k="${k}"]`)],a=all.map(z=>z.value);S.v[k+"l"]=a;const [x,i]=k.split(".");let j=0;S.v[k]=a.every(z=>z)?E[x].p[i].replace(/_/g,()=>a[j++]):"";if(t.value)all[+t.dataset.j+1]?.focus()}else S.v[k]=t.value;save()});
+$("#test").addEventListener("change",ev=>{if(ev.target.tagName=="SELECT")render()});
+$("#test").addEventListener("click",ev=>{const b=ev.target.closest("button");if(!b)return;const {k,v,w,undo,check}=b.dataset;
+if(check!=null){const e=E[check];let empty=0;Object.keys(e.a).forEach(i=>{const key=check+"."+i,val=S.v[key],s=st(check,i);if(s=="ok"||s=="shown")return;if(!val){empty++;return}const h=S.h[key]||=[];if(h.at(-1)!==val)h.push(val)});save();render();if(empty)document.querySelectorAll(".fb")[check].insertAdjacentHTML("beforeend",`<br>Не заполнено: ${empty}.`);return}
+if(v!=null)S.v[k]=v;else{const a=S.v[k+"o"]||=[];undo?a.pop():a.push(+w);const [x,i]=k.split(".");S.v[k]=a.map(j=>E[x].w[i].split("/")[j]).join(" ")}save();render()});
+function report(){const [ok,first,all]=total(),rev=[];let r=`Roadmap A1 · Unit test 5\nРезультат: ${ok}/${all} (с первой попытки: ${first})\n`;
+const topics=["предлоги времени и отрицание","вопросы и слова о транспорте","порядок слов и наречия частотности","распорядок дня и дни недели","части предложений про транспорт","правописание: еда и напитки","диалог в кафе"];
+E.forEach((e,x)=>{const ids=Object.keys(e.a);r+=`\nЗадание ${x+1}: ${ids.filter(i=>st(x,i)=="ok").length}/${ids.length}\n`;let err=false;ids.forEach(i=>{const k=x+"."+i,h=S.h[k]||[],s=st(x,i);if(!h.length){r+=`${i}) не проверено${S.v[k]?": "+S.v[k]:""}\n`;return}if(h.length>1||s!="ok")err=true;r+=`${i}) ${h.map((a,j)=>a+(good(e,i,a)?" ✓":" ✗")).join(" → ")}${h.length>1?` (попыток: ${h.length})`:""}${s=="shown"?" , ответ показан":""}\n`});if(x==2)OQ.forEach(n=>{if(S.v["q"+n]?.trim())r+=`Ответ на вопрос ${n}: ${S.v["q"+n].trim()}\n`});if(err)rev.push(topics[x])});
+if(rev.length)r+=`\nЧто повторить: ${rev.join("; ")}.`;return r}
+$("#copy").onclick=async()=>{const r=report(),t=$("#rep"),done=()=>$("#msg").textContent="Результаты скопированы. Теперь отправь их учителю.";t.value=r;try{await navigator.clipboard.writeText(r);done()}catch(e){t.hidden=false;t.select();let c=false;try{c=document.execCommand("copy")}catch(_){}c?done():$("#msg").textContent="Выдели текст ниже, скопируй его вручную и отправь учителю."}};
+let sure=0;$("#reset").onclick=()=>{if(!sure){sure=1;$("#reset").textContent="Точно стереть всё? Нажми ещё раз";setTimeout(()=>{sure=0;$("#reset").textContent="Начать заново"},4000);return}S={v:{},h:{}};save();sure=0;$("#reset").textContent="Начать заново";$("#msg").textContent="";$("#rep").hidden=true;render();scrollTo(0,0)};
+render();
+</script></body></html>
